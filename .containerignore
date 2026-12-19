@@ -4,6 +4,10 @@
 !config/ghostty/
 !config/ghostty/copr.repo
 !config/ghostty/config.ghostty
+!config/starship/
+!config/starship/install.sh
+!config/starship/starship.toml
+!config/starship/family-os-starship.fish
 !config/teamviewer/
 !config/teamviewer/family-teamviewer.sh
 !config/teamviewer/org.familyos.TeamViewer.desktop

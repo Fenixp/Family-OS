@@ -1,0 +1,30 @@
+add_newline = false
+palette = 'fedora'
+format = '[Fedora](bold fedora_blue) $directory$git_branch$git_status$character'
+
+[palettes.fedora]
+fedora_blue = '#3C6EB4'
+fedora_sky = '#51A2DA'
+git_accent = '#9162A0'
+changed = '#C17D11'
+error = '#D64E4E'
+
+[directory]
+style = 'bold fedora_sky'
+truncation_length = 3
+
+[git_branch]
+symbol = 'git:'
+format = '[$symbol$branch]($style) '
+style = 'git_accent'
+
+[git_status]
+style = 'bold changed'
+
+[character]
+success_symbol = '[>](bold fedora_sky)'
+error_symbol = '[>](bold error)'
+vimcmd_symbol = '[<](bold fedora_sky)'
+vimcmd_replace_symbol = '[R](bold git_accent)'
+vimcmd_replace_one_symbol = '[r](bold git_accent)'
+vimcmd_visual_symbol = '[V](bold changed)'

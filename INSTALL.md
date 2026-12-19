@@ -95,6 +95,12 @@ If the rebase fails, stop and keep the error. Do not switch to an unverified reb
 
 On releases that include Ghostty, accounts created after booting Family OS start with fish in Ghostty. The existing login shell is unchanged. For an account created before the update, log in as that user and add `command = /usr/bin/fish` to its Ghostty config, usually `~/.config/ghostty/config.ghostty` (or `config` if it already uses that filename). Keep any existing settings. Open a new Ghostty window and tab to check that both use fish.
 
+### Starship prompt
+
+On releases that include Starship, open a new interactive fish shell to see the Fedora-blue prompt. Fish uses vi keybindings by default: press **Esc** for normal mode and **i** to return to insert mode. Both defaults apply to existing and new accounts without a setup script or a change to the account's login shell. A user can override `fish_key_bindings` in their own `config.fish`.
+
+The image prompt is `/usr/share/family-os/starship.toml`. A user's own `~/.config/starship.toml` (or `$XDG_CONFIG_HOME/starship.toml`) or explicit `STARSHIP_CONFIG` takes precedence. No special icon font is required.
+
 ### TeamViewer on-demand support
 
 On releases that include **TeamViewer (On Demand)**, open it from the Plasma application menu **as the user who will receive support**. On first launch, review the vendor terms and confirm the download. The launcher fetches the official portable full client directly from TeamViewer and stores it in the user's data directory (normally `~/.local/share/family-os/teamviewer/client`). Nothing downloads at boot, no system service is installed, and the launcher does not need `sudo`.
