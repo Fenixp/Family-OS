@@ -1,0 +1,4 @@
+cosign.key
+*.pem
+*.key
+.env

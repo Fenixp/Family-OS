@@ -1,0 +1,75 @@
+name: Family OS
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: 'Optional previously tested sha256 digest to promote instead of building'
+        type: string
+        required: false
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: family-release
+  cancel-in-progress: false
+jobs:
+  image:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      REQUESTED: ${{ inputs.digest }}
+      AUTO: ${{ vars.AUTO_PROMOTE }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
+        with:
+          cosign-release: 'v3.1.5'
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: command -v skopeo || (sudo apt-get update && sudo apt-get install -y skopeo)
+      - name: Choose image
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+      - if: env.REQUESTED == ''
+        uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
+      - name: Build and check
+        if: env.REQUESTED == ''
+        run: |
+          set -euo pipefail
+          sudo podman build --pull=always -t localhost/family:build -f Containerfile .
+          sudo podman run --rm --entrypoint /bin/bash localhost/family:build -ec '
+            test -x /usr/bin/bootc
+            rpm -q kvantum plasma-workspace
+            test -s /usr/lib/systemd/system/family-flatpak.timer
+          '
+          sudo podman push --authfile "$HOME/.docker/config.json" --digestfile=/tmp/family.digest localhost/family:build "docker://$IMAGE:testing"
+          echo "DIGEST=$(cat /tmp/family.digest)" >> "$GITHUB_ENV"
+      - name: Sign candidate
+        if: env.REQUESTED == ''
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}
+          COSIGN_PASSWORD: ''
+        run: cosign sign -y --new-bundle-format=false --use-signing-config=false --key env://COSIGN_PRIVATE_KEY "$IMAGE@$DIGEST"
+      - name: Verify and optionally publish stable
+        shell: bash
+        run: |
+          set -euo pipefail
+          digest="${REQUESTED:-${DIGEST:-}}"
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          cosign verify --key cosign.pub "$IMAGE@$digest"
+          echo "Verified $IMAGE@$digest" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -n "$REQUESTED" || "$AUTO" == true ]]; then
+            docker buildx imagetools create --prefer-index=false --tag "$IMAGE:stable" "$IMAGE@$digest"
+            actual=$(skopeo inspect --no-tags --format "{{.Digest}}" "docker://$IMAGE:stable")
+            test "$actual" = "$digest"
+            echo "Published stable $digest" >> "$GITHUB_STEP_SUMMARY"
+          fi
