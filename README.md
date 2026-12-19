@@ -28,7 +28,7 @@ git push -u origin main
 
 Keep the unpassworded private key in encrypted storage. Never put it in Git or on her PC. Restrict changes to main and the workflow. Anyone who controls signing can ship code to this PC. Use the same trusted public key from your local copy for enrollment.
 
-Watch Actions → Family OS. After the first push, open your GitHub profile → Packages → family-os → Package settings. Set the package public for anonymous pulls. Package visibility is separate from repository visibility. Check the successful job summary for the exact sha256 digest. If anything fails, stop and inspect logs before deploying. Runner storage can be tight.
+Watch Actions → Family OS. The workflow checks signing prerequisites before uploading, pushes a unique `candidate-<run-id>-<attempt>` tag, and publishes `testing` only after signing and verifying that exact digest. A candidate tag alone is not proof of verification. Check the successful job summary for the exact `sha256` digest. If anything fails, stop and inspect logs before deploying. Runner storage can be tight. Package visibility is separate from repository visibility; confirm registry access for the VM before enrollment, and do not change visibility without approval.
 
 ## 3   Test the signed candidate
 

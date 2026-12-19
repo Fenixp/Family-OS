@@ -31,6 +31,26 @@ jobs:
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
         with:
           cosign-release: 'v3.1.5'
+      - name: Check signing prerequisites
+        if: env.REQUESTED == ''
+        shell: bash
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}
+          COSIGN_PASSWORD: ''
+        run: |
+          set -euo pipefail
+          if [[ ! -s cosign.pub || -z "$COSIGN_PRIVATE_KEY" ]]; then
+            echo "::error::Building requires cosign.pub and the SIGNING_SECRET Actions secret."
+            exit 1
+          fi
+          if ! public_key=$(cosign public-key --key env://COSIGN_PRIVATE_KEY); then
+            echo "::error::Could not load the signing key."
+            exit 1
+          fi
+          if [[ "$public_key" != "$(cat cosign.pub)" ]]; then
+            echo "::error::The signing key does not match cosign.pub."
+            exit 1
+          fi
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
         with:
           registry: ghcr.io
@@ -51,15 +71,26 @@ jobs:
             rpm -q kvantum plasma-workspace
             test -s /usr/lib/systemd/system/family-flatpak.timer
           '
-          sudo podman push --authfile "$HOME/.docker/config.json" --digestfile=/tmp/family.digest localhost/family:build "docker://$IMAGE:testing"
-          echo "DIGEST=$(cat /tmp/family.digest)" >> "$GITHUB_ENV"
+      - name: Push candidate
+        if: env.REQUESTED == ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate="candidate-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          digest_file=$(mktemp)
+          trap 'rm -f -- "$digest_file"' EXIT
+          sudo podman push --authfile "$HOME/.docker/config.json" --digestfile="$digest_file" localhost/family:build "docker://$IMAGE:$candidate"
+          digest=$(cat "$digest_file")
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "DIGEST=$digest" >> "$GITHUB_ENV"
+          echo "Uploaded $IMAGE:$candidate ($digest; not yet verified)" >> "$GITHUB_STEP_SUMMARY"
       - name: Sign candidate
         if: env.REQUESTED == ''
         env:
           COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}
           COSIGN_PASSWORD: ''
         run: cosign sign -y --new-bundle-format=false --use-signing-config=false --key env://COSIGN_PRIVATE_KEY "$IMAGE@$DIGEST"
-      - name: Verify and optionally publish stable
+      - name: Verify image signature
         shell: bash
         run: |
           set -euo pipefail
@@ -67,9 +98,21 @@ jobs:
           [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
           cosign verify --key cosign.pub "$IMAGE@$digest"
           echo "Verified $IMAGE@$digest" >> "$GITHUB_STEP_SUMMARY"
-          if [[ -n "$REQUESTED" || "$AUTO" == true ]]; then
-            docker buildx imagetools create --prefer-index=false --tag "$IMAGE:stable" "$IMAGE@$digest"
-            actual=$(skopeo inspect --no-tags --format "{{.Digest}}" "docker://$IMAGE:stable")
-            test "$actual" = "$digest"
-            echo "Published stable $digest" >> "$GITHUB_STEP_SUMMARY"
-          fi
+      - name: Publish testing
+        if: env.REQUESTED == ''
+        shell: bash
+        run: |
+          skopeo copy --all --preserve-digests --authfile "$HOME/.docker/config.json" "docker://$IMAGE@$DIGEST" "docker://$IMAGE:testing"
+          actual=$(skopeo inspect --no-tags --format "{{.Digest}}" "docker://$IMAGE:testing")
+          test "$actual" = "$DIGEST"
+          echo "Published testing $IMAGE@$DIGEST" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish stable
+        if: env.REQUESTED != '' || env.AUTO == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          digest="${REQUESTED:-${DIGEST:-}}"
+          docker buildx imagetools create --prefer-index=false --tag "$IMAGE:stable" "$IMAGE@$digest"
+          actual=$(skopeo inspect --no-tags --format "{{.Digest}}" "docker://$IMAGE:stable")
+          test "$actual" = "$digest"
+          echo "Published stable $digest" >> "$GITHUB_STEP_SUMMARY"
