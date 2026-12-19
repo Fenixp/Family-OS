@@ -87,9 +87,20 @@ If the rebase fails, stop and keep the error. Do not switch to an unverified reb
 ## 5. Set up the daily-use account
 
 1. In KDE **System Settings → Users**, create a standard account for daily use. Keep the administrator account separate.
-2. Log in to the standard account. If using the Windows-like desktop, apply the reviewed [KDE Windows Modern](https://github.com/Jeysef/KDE-Windows-Modern) theme, icons, and Start menu from an approved commit. Keep Plasma’s built-in task manager and system tray. Leave the stock launcher in place until the replacement works. The theme is per-user; it is not part of the Family OS image.
+2. Log in to the standard account. If using the Windows-like desktop, activate the preinstalled theme as described below. Keep Plasma’s built-in task manager and system tray. The theme does not activate automatically for any account.
 3. Install the agreed apps and check that the user can launch them, open files, and use any essential peripherals. If remote support is wanted, enroll it on this machine with consent and test an attended connection and a reconnect after reboot before relying on it. Don’t put remote-access credentials into the image.
 4. Leave update timers off during initial setup. This installation is pinned to a digest and will not follow a moving tag. Configure and test the signed update channel, normal-restart activation, and rollback separately before enabling automatic staging.
+
+### Activate Windows Modern
+
+On releases that include Windows Modern, the theme assets and Start menu are already on disk. No download, upstream installer, or `sudo` is needed. Make these choices in the account that will use the theme:
+
+1. In **System Settings**, search for **Global Theme**. Select **Family OS Windows Modern (Light)** or **Family OS Windows Modern (Dark)** and apply **Appearance settings** only. The profile includes the Plasma style, colors, window borders, icons, and wallpaper. It does not replace the panel, lock screen, or login screen.
+2. Right-click the panel, enter edit mode, and choose **Add Widgets**. Search for **Windows Modern Start Menu** and add it next to the stock launcher. Test launching a pinned app and searching for an app before removing the stock launcher. Leave the built-in task manager and system tray in place.
+3. Optional: to theme Qt application widgets too, open **Kvantum Manager**, select the preinstalled `Windows-modern` theme, then select Kvantum in **System Settings → Application Style**.
+4. To go back, select the stock **Breeze** global theme and apply **Appearance settings** only. If you replaced the launcher widget, add **Application Launcher** back to the panel. Test the chosen profile and Start menu after a Plasma update.
+
+The image packages selected files from [Jeysef/KDE-Windows-Modern](https://github.com/Jeysef/KDE-Windows-Modern/tree/f7f662204d27cceb9c5844c95fa1e721d1969e01). License, attribution, and source information are installed under `/usr/share/doc/family-os/windows-modern/`.
 
 ### Ghostty and fish
 

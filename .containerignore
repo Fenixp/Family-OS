@@ -11,5 +11,7 @@
 !config/teamviewer/
 !config/teamviewer/family-teamviewer.sh
 !config/teamviewer/org.familyos.TeamViewer.desktop
+!config/windows-modern/
+!config/windows-modern/install.sh
 !units/
 !units/**
