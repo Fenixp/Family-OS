@@ -77,10 +77,11 @@ jobs:
         run: |
           set -euo pipefail
           candidate="candidate-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          digest_file=$(mktemp)
-          trap 'rm -f -- "$digest_file"' EXIT
+          digest_dir=$(mktemp -d)
+          digest_file="$digest_dir/digest"
+          trap 'rm -f -- "$digest_file"; rmdir -- "$digest_dir"' EXIT
           sudo podman push --authfile "$HOME/.docker/config.json" --digestfile="$digest_file" localhost/family:build "docker://$IMAGE:$candidate"
-          digest=$(cat "$digest_file")
+          digest=$(sudo cat "$digest_file")
           [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
           echo "DIGEST=$digest" >> "$GITHUB_ENV"
           echo "Uploaded $IMAGE:$candidate ($digest; not yet verified)" >> "$GITHUB_STEP_SUMMARY"
