@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=TeamViewer (On Demand)
+Comment=Set up or open the portable TeamViewer client for remote support
+Exec=/usr/bin/family-teamviewer
+Terminal=true
+Categories=Network;RemoteAccess;

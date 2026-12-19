@@ -1,4 +1,11 @@
 *
 !Containerfile
+!config/
+!config/ghostty/
+!config/ghostty/copr.repo
+!config/ghostty/config.ghostty
+!config/teamviewer/
+!config/teamviewer/family-teamviewer.sh
+!config/teamviewer/org.familyos.TeamViewer.desktop
 !units/
 !units/**
