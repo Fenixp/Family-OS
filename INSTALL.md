@@ -116,6 +116,8 @@ The image prompt is `/usr/share/family-os/starship.toml`. A user's own `~/.confi
 
 On releases that include **TeamViewer (On Demand)**, open it from the Plasma application menu **as the user who will receive support**. On first launch, review the vendor terms and confirm the download. The launcher fetches the official portable full client directly from TeamViewer and stores it in the user's data directory (normally `~/.local/share/family-os/teamviewer/client`). Nothing downloads at boot, no system service is installed, and the launcher does not need `sudo`.
 
+To keep it on the panel, find **TeamViewer (On Demand)** in the application launcher, right-click it, and choose **Pin to Task Manager**. Pin this entry rather than the running TeamViewer window so it opens through the on-demand launcher.
+
 Test a real attended connection from a separate computer while the user is logged in. Confirm the user can approve screen sharing and that the helper can both see and control the desktop. Quit TeamViewer when done. Do not rely on unattended or pre-login access. If the menu launcher fails, run `family-teamviewer` in Konsole to read the error.
 
 The portable client is cached separately from OS updates. To fetch a fresh copy, quit TeamViewer, move the `client` directory aside, and launch again. Keep the old directory if you need its settings. The signed OS image contains the launcher, not the vendor binary or any device credentials.
