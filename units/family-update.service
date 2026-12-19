@@ -1,0 +1,8 @@
+[Unit]
+Description=Stage the signed OS update for the next normal restart
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bootc upgrade
+TimeoutStartSec=2h

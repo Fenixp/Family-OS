@@ -1,0 +1,8 @@
+[Unit]
+Description=Update system Flatpaks
+After=network-online.target family-update.service
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flatpak update --system --noninteractive -y
+TimeoutStartSec=2h
