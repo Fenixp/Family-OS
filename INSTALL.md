@@ -88,7 +88,7 @@ If the rebase fails, stop and keep the error. Do not switch to an unverified reb
 
 1. In KDE **System Settings → Users**, create a standard account for daily use. Keep the administrator account separate.
 2. Log in to the standard account. If using the Windows-like desktop, activate the preinstalled theme as described below. Keep Plasma’s built-in task manager and system tray. The theme does not activate automatically for any account.
-3. Install the agreed apps and check that the user can launch them, open files, and use any essential peripherals. If remote support is wanted, enroll it on this machine with consent and test an attended connection and a reconnect after reboot before relying on it. Don’t put remote-access credentials into the image.
+3. Check that the user can open Firefox from the launcher on releases that include it. Install any other agreed apps and verify that the user can launch them, open files, and use essential peripherals. If remote support is wanted, enroll it on this machine with consent and test an attended connection and a reconnect after reboot before relying on it. Don’t put remote-access credentials into the image.
 4. Leave update timers off during initial setup. This installation is pinned to a digest and will not follow a moving tag. Configure and test the signed update channel, normal-restart activation, and rollback separately before enabling automatic staging.
 
 ### Activate Windows Modern
@@ -104,13 +104,13 @@ The image packages selected files from [Jeysef/KDE-Windows-Modern](https://githu
 
 ### Ghostty and fish
 
-On releases that include Ghostty, accounts created after booting Family OS start with fish in Ghostty. The existing login shell is unchanged. For an account created before the update, log in as that user and add `command = /usr/bin/fish` to its Ghostty config, usually `~/.config/ghostty/config.ghostty` (or `config` if it already uses that filename). Keep any existing settings. Open a new Ghostty window and tab to check that both use fish.
+On releases that include Ghostty, accounts created after booting Family OS start with fish in Ghostty. The existing login shell is unchanged. For an account created before the update, log in as that user and add `command = /usr/bin/fish` to its Ghostty config, usually `~/.config/ghostty/config.ghostty` (or `config` if it already uses that filename). The matching prompt font is `font-family = JetBrainsMono Nerd Font Mono`. Keep any unrelated settings and restart Ghostty to check the prompt and font.
 
 ### Starship prompt
 
 On releases that include Starship, open a new interactive fish shell to see the Fedora-blue prompt. Fish uses vi keybindings by default: press **Esc** for normal mode and **i** to return to insert mode. Both defaults apply to existing and new accounts without a setup script or a change to the account's login shell. A user can override `fish_key_bindings` in their own `config.fish`.
 
-The image prompt is `/usr/share/family-os/starship.toml`. A user's own `~/.config/starship.toml` (or `$XDG_CONFIG_HOME/starship.toml`) or explicit `STARSHIP_CONFIG` takes precedence. No special icon font is required.
+The image prompt is `/usr/share/family-os/starship.toml`. A user's own `~/.config/starship.toml` (or `$XDG_CONFIG_HOME/starship.toml`) or explicit `STARSHIP_CONFIG` takes precedence. The Fedora badge, rounded separators, and Git and clock icons use the preinstalled **JetBrainsMono Nerd Font Mono**. In Konsole or another terminal that shows boxes in place of icons, select that font in the terminal profile.
 
 ### TeamViewer on-demand support
 

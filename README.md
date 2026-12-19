@@ -30,6 +30,8 @@ Keep the unpassworded private key in encrypted storage. Never put it in Git or o
 
 Watch Actions → Family OS. The workflow checks signing prerequisites before uploading, pushes a unique `candidate-<run-id>-<attempt>` tag, and publishes `testing` only after signing and verifying that exact digest. A candidate tag alone is not proof of verification. Check the successful job summary for the exact `sha256` digest. If anything fails, stop and inspect logs before deploying. Runner storage can be tight. Package visibility is separate from repository visibility; confirm registry access for the VM before enrollment, and do not change visibility without approval.
 
+CI images report a Family OS version in `bootc status`, such as `0.1.12+attempt.1` for workflow run 12, attempt 1. New runs increment the build number; rerunning a job increments its attempt. The Actions summary also records the source commit. Promotion keeps the same version and digest; always use the digest to verify or promote an image.
+
 ## 3   Test the signed candidate
 
 Create a disposable UEFI x86-64 VM with 2–4 CPUs, 6–8 GB RAM if available, 80 GB dynamic disk and networking. Install [stock Fedora Kinoite 45](https://fedoraproject.org/atomic-desktops/kinoite/download/) from its ISO. Create your administrator account. Use the same process on the real PC only after the VM passes. Use the normal Kinoite installer, without layering packages.

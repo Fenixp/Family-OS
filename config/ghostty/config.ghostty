@@ -1,2 +1,3 @@
 # Applies to Ghostty windows and tabs, not to the account's login shell.
 command = /usr/bin/fish
+font-family = JetBrainsMono Nerd Font Mono

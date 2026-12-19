@@ -1,30 +1,67 @@
-add_newline = false
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
 palette = 'fedora'
-format = '[Fedora](bold fedora_blue) $directory$git_branch$git_status$character'
+format = """
+[░▒▓](badge)\
+[ 󰣛 ](fg:badge_text bg:badge)\
+[](fg:badge bg:fedora_blue)\
+$directory\
+[](fg:fedora_blue bg:fedora_navy)\
+$git_branch\
+$git_status\
+[](fg:fedora_navy bg:clock_bg)\
+$time\
+[](clock_bg)\
+$line_break\
+$character"""
 
 [palettes.fedora]
+badge = '#A6CBFA'
+badge_text = '#102444'
 fedora_blue = '#3C6EB4'
+fedora_navy = '#294172'
 fedora_sky = '#51A2DA'
-git_accent = '#9162A0'
-changed = '#C17D11'
-error = '#D64E4E'
+white = '#F4F8FF'
+clock_bg = '#1D293F'
+clock_text = '#C0CFE8'
+changed = '#FFD18A'
+replace = '#CDA6F5'
+error = '#FF7373'
 
 [directory]
-style = 'bold fedora_sky'
+style = 'fg:white bg:fedora_blue'
+format = '[ $path ]($style)'
 truncation_length = 3
+truncation_symbol = '…/'
+
+[directory.substitutions]
+Documents = '󰈙'
+Downloads = ''
+Music = ''
+Pictures = ''
 
 [git_branch]
-symbol = 'git:'
-format = '[$symbol$branch]($style) '
-style = 'git_accent'
+symbol = ''
+format = '[ $symbol $branch ]($style)'
+style = 'fg:badge bg:fedora_navy'
+truncation_length = 15
+truncation_symbol = '…'
 
 [git_status]
-style = 'bold changed'
+style = 'fg:changed bg:fedora_navy'
+format = '([$all_status$ahead_behind ]($style))'
+
+[time]
+disabled = false
+time_format = '%R'
+style = 'fg:clock_text bg:clock_bg'
+format = '[  $time ]($style)'
 
 [character]
-success_symbol = '[>](bold fedora_sky)'
-error_symbol = '[>](bold error)'
-vimcmd_symbol = '[<](bold fedora_sky)'
-vimcmd_replace_symbol = '[R](bold git_accent)'
-vimcmd_replace_one_symbol = '[r](bold git_accent)'
-vimcmd_visual_symbol = '[V](bold changed)'
+success_symbol = '[❯](bold fedora_sky)'
+error_symbol = '[❯](bold error)'
+vimcmd_symbol = '[❮](bold fedora_sky)'
+vimcmd_replace_symbol = '[R ❮](bold replace)'
+vimcmd_replace_one_symbol = '[r ❮](bold replace)'
+vimcmd_visual_symbol = '[V ❮](bold changed)'
