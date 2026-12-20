@@ -77,7 +77,8 @@ jobs:
           fi
           sudo podman run --rm --entrypoint /bin/bash localhost/family:build -ec '
             test -x /usr/bin/bootc
-            rpm -q firefox kvantum plasma-workspace
+            rpm -q firefox kvantum plasma-workspace onlyoffice-desktopeditors
+            test -x /usr/bin/desktopeditors
             test -s /usr/lib/systemd/system/family-flatpak.timer
           '
           printf 'Family OS build: `%s` (commit `%s`)\n' "$version" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

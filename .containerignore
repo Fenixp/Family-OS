@@ -4,6 +4,8 @@
 !config/ghostty/
 !config/ghostty/copr.repo
 !config/ghostty/config.ghostty
+!config/onlyoffice/
+!config/onlyoffice/install.sh
 !config/starship/
 !config/starship/install.sh
 !config/starship/starship.toml

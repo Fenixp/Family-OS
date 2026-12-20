@@ -88,7 +88,7 @@ If the rebase fails, stop and keep the error. Do not switch to an unverified reb
 
 1. In KDE **System Settings → Users**, create a standard account for daily use. Keep the administrator account separate.
 2. Log in to the standard account. If using the Windows-like desktop, activate the preinstalled theme as described below. Keep Plasma’s built-in task manager and system tray. The theme does not activate automatically for any account.
-3. Check that the user can open Firefox from the launcher on releases that include it. Install any other agreed apps and verify that the user can launch them, open files, and use essential peripherals. If remote support is wanted, enroll it on this machine with consent and test an attended connection and a reconnect after reboot before relying on it. Don’t put remote-access credentials into the image.
+3. Check that the user can open Firefox and **ONLYOFFICE Desktop Editors** from the launcher on releases that include them. Test a document, spreadsheet, presentation, and PDF in ONLYOFFICE. To make it the default for PDFs, use **Open With** on a PDF and choose ONLYOFFICE for that file type. Install any other agreed apps and verify essential peripherals. If remote support is wanted, enroll it on this machine with consent and test an attended connection and a reconnect after reboot before relying on it. Don’t put remote-access credentials into the image.
 4. Leave update timers off during initial setup. This installation is pinned to a digest and will not follow a moving tag. Configure and test the signed update channel, normal-restart activation, and rollback separately before enabling automatic staging.
 
 ### Activate Windows Modern
